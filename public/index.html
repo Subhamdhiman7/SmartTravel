@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Travel Planner AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <nav class="topbar">
+        <button class="icon-btn" onclick="scrollToSection('planner')">&#9776;</button>
+        <div class="brand">&#9992; SmartRoute AI</div>
+        <button class="icon-btn notify" onclick="openChat()">&#128276;</button>
+      </nav>
+
+      <div class="hero-text">
+        <h1>Smart<br><span>Travel Planner</span></h1>
+        <p>Plan smarter. Travel better.</p>
+      </div>
+
+      <div class="plane">&#9992;</div>
+    </section>
+
+    <section class="planner-card glass" id="planner">
+      <h2>Where to next?</h2>
+
+      <div class="input-row">
+        <label><span>&#128205; Destination From</span><select id="source"></select></label>
+        <label><span>&#127919; Destination To</span><select id="destination"></select></label>
+      </div>
+
+      <div class="input-row">
+        <label>
+          <span>&#9881; Optimization</span>
+          <select id="type">
+            <option value="distance">Shortest Distance</option>
+            <option value="time">Minimum Time</option>
+            <option value="cost">Minimum Cost</option>
+          </select>
+        </label>
+        <label><span>&#128176; Budget Limit</span><input type="number" id="budget" placeholder="Optional"></label>
+      </div>
+
+      <button class="primary" onclick="findRoute()">&#10024; Plan My Trip</button>
+    </section>
+
+    <section class="result" id="result">
+      <div class="section-title"><h2>Optimized Route</h2></div>
+      <div class="route-line" id="route"></div>
+
+      <div class="section-title"><h2>Segment Details</h2><span>Mode wise</span></div>
+      <div class="segments" id="segments"></div>
+
+      <div class="stats-grid">
+        <div class="stat">&#128207;<small>Distance</small><b id="distance">0 km</b></div>
+        <div class="stat">&#9201;<small>Time</small><b id="time">0 hrs</b></div>
+        <div class="stat">&#128184;<small>Travel Cost</small><b id="cost">&#8377;0</b></div>
+        <div class="stat">&#128646;<small>Modes</small><b id="modes">-</b></div>
+      </div>
+
+      <div class="section-title"><h2>Trip Budget</h2><span>Optimized Estimate</span></div>
+      <div class="budget-grid">
+        <div class="budget-box">&#127915;<small>Travel</small><b id="bTravel">&#8377;0</b></div>
+        <div class="budget-box">&#127968;<small>Hotel</small><b id="bHotel">&#8377;0</b></div>
+        <div class="budget-box">&#127869;<small>Food</small><b id="bFood">&#8377;0</b></div>
+        <div class="budget-box">&#128690;<small>Local</small><b id="bLocal">&#8377;0</b></div>
+        <div class="budget-box">&#128737;<small>Emergency</small><b id="bEmergency">&#8377;0</b></div>
+        <div class="budget-box total">&#128179;<small>Total Budget</small><b id="bTotal">&#8377;0</b></div>
+      </div>
+
+      <div class="section-title"><h2>Weather & Distance</h2><span>Live API</span></div>
+      <div class="mini-grid">
+        <div class="mini glass"><h3>&#127783; Weather</h3><p id="weather">Loading after route...</p></div>
+        <div class="mini glass"><h3>&#128207; Distance Calculator</h3><p id="calc">Graph distance will show here.</p></div>
+      </div>
+
+      <div class="section-title"><h2>Live Map</h2><span>Google Maps</span></div>
+      <div class="map-box" id="map"></div>
+    </section>
+
+    <section class="essentials">
+      <div class="section-title"><h2>Your Trip Essentials</h2></div>
+      <div class="essential-grid">
+        <button onclick="openSearch('travel itinerary planner')">&#128203;<b>Itinerary</b><span>View plan</span></button>
+        <button onclick="openSearch('flight booking')">&#9992;<b>Bookings</b><span>Flights</span></button>
+        <button onclick="openSearch(lastDestination + ' top attractions')">&#128506;<b>Explore</b><span>Attractions</span></button>
+        <button onclick="scrollToSection('result')">&#128179;<b>Budget</b><span>Expenses</span></button>
+      </div>
+    </section>
+
+    <footer class="bottom-nav">
+      <button onclick="scrollToSection('planner')">&#127968;<span>Home</span></button>
+      <button onclick="openSearch('my trips travel planner')">&#129523;<span>Trips</span></button>
+      <button class="active" onclick="openChat()">&#129302;<span>AI</span></button>
+      <button onclick="openSearch(lastDestination + ' travel guide')">&#129517;<span>Explore</span></button>
+      <button onclick="toggleMode()">&#127769;<span>Theme</span></button>
+    </footer>
+
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-head">
+        <div><b>&#129302; SmartRoute AI</b><span>Ask route, budget, weather</span></div>
+        <button onclick="openChat()">&#10005;</button>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="bot">Hi! Ask me things like "best route", "budget", "weather", or "how algorithm works".</div>
+      </div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="Ask travel query...">
+        <button onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>
